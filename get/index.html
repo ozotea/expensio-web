@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get Expensio</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#2563EB" />
+<link rel="icon" type="image/png" href="/assets/mark.png?v=20260828" />
+<!--
+  One link for every platform — the Share App QR code in both apps points here.
+  iPhone/iPad → App Store, Android → Google Play, Mac → Mac App Store, anything else → the website.
+  Redirects before paint; the buttons below are only seen if JavaScript is off or the redirect stalls.
+-->
+<script>
+  (function () {
+    var IOS = "https://apps.apple.com/us/app/expensio-expense-tracker/id6816817004";
+    var MAC = "https://apps.apple.com/in/app/expensio-expense-tracker/id6816817004";
+    var ANDROID = "https://play.google.com/store/apps/details?id=com.ozoteaapps.expensio";
+    var SITE = "https://expensio.co.in/";
+    var ua = navigator.userAgent || "";
+    var touch = navigator.maxTouchPoints > 1;
+    var target;
+    if (/android/i.test(ua)) target = ANDROID;
+    // iPadOS reports itself as "Macintosh"; a touch screen tells it apart from a real Mac.
+    else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touch)) target = IOS;
+    else if (/Macintosh|Mac OS X/i.test(ua)) target = MAC;
+    else target = SITE;
+    location.replace(target);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://expensio.co.in/" /></noscript>
+<style>
+  :root { --bg: #F6F8FC; --ink: #0B1A2B; --muted: #5B6B7F; --blue: #2563EB; --card: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B1220; --ink: #E8EEF7; --muted: #9AA8BA; --blue: #3B82F6; --card: #121B2D; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 360px; text-align: center; }
+  img { width: 64px; height: 64px; border-radius: 16px; }
+  h1 { font-size: 22px; margin: 16px 0 4px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  a.btn {
+    display: block; padding: 14px 16px; margin-bottom: 12px; border-radius: 14px;
+    background: var(--blue); color: #fff; font-weight: 600; text-decoration: none;
+  }
+  a.site { color: var(--blue); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/mark.png?v=20260828" alt="" />
+  <h1>Get Expensio</h1>
+  <p>Opening the store for your device…</p>
+  <a class="btn" href="https://apps.apple.com/us/app/expensio-expense-tracker/id6816817004">App Store (iPhone &amp; iPad)</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.ozoteaapps.expensio">Google Play (Android)</a>
+  <a class="btn" href="https://apps.apple.com/in/app/expensio-expense-tracker/id6816817004">Mac App Store</a>
+  <a class="site" href="https://expensio.co.in/">Visit expensio.co.in</a>
+</main>
+</body>
+</html>
