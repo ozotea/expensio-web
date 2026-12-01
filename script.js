@@ -256,27 +256,15 @@
     document.addEventListener("mouseenter", () => { core.style.opacity = ""; ret.style.opacity = ""; });
   }
 
-  /* ---------- iOS "coming soon" toast ---------- */
-  const soonBtns = document.querySelectorAll("[data-coming-soon]");
-  if (soonBtns.length) {
-    let toast, hideTimer;
-    const showToast = () => {
-      if (!toast) {
-        toast = document.createElement("div");
-        toast.className = "toast";
-        toast.setAttribute("role", "status");
-        toast.innerHTML =
-          '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
-          '<path d="M17.05 12.53c-.02-2.4 1.96-3.55 2.05-3.61-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.89.87-3.64.87-.75 0-1.91-.85-3.14-.83-1.61.02-3.1.94-3.93 2.38-1.68 2.91-.43 7.22 1.2 9.58.8 1.16 1.75 2.46 3 2.41 1.2-.05 1.66-.78 3.11-.78 1.45 0 1.86.78 3.13.75 1.29-.02 2.11-1.18 2.9-2.34.91-1.34 1.29-2.64 1.31-2.71-.03-.01-2.51-.96-2.53-3.84Z"/>' +
-          '<path d="M14.9 5.36c.66-.8 1.11-1.91.99-3.02-.95.04-2.11.63-2.79 1.43-.61.71-1.15 1.85-1.01 2.94 1.07.08 2.15-.54 2.81-1.35Z"/></svg>' +
-          '<span><strong>Coming in September.</strong> Expensio for iPhone is finished and heading to the App Store.</span>';
-        document.body.appendChild(toast);
-      }
-      requestAnimationFrame(() => toast.classList.add("is-on"));
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => toast.classList.remove("is-on"), 4600);
-    };
-    soonBtns.forEach((b) => b.addEventListener("click", showToast));
+  /* ---------- App Store link: Mac App Store on a Mac, iOS App Store elsewhere ---------- */
+  // Every App Store button defaults (in the HTML) to the iPhone listing. On a Mac send people to
+  // the Mac App Store listing instead. iPadOS also reports "Macintosh", so a touch screen counts
+  // as iPad, not Mac.
+  const MAC_APP_STORE_URL = "https://apps.apple.com/in/app/expensio-expense-tracker/id6816817004";
+  const isMac = /Macintosh|Mac OS X/i.test(navigator.userAgent) &&
+    !(navigator.maxTouchPoints > 1) && !/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMac) {
+    document.querySelectorAll("[data-app-store]").forEach((a) => { a.href = MAC_APP_STORE_URL; });
   }
 
   /* ---------- Cookie consent ---------- */
